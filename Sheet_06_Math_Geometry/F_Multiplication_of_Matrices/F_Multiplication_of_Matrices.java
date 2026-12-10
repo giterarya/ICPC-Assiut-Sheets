@@ -1,0 +1,7 @@
+/*
+ * Problem: F. Multiplication of Matrices
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223338/problem/F
+ * Language: Java 21
+ */
+import java.util.Scanner;public class Main {    public static void main(String[] args) {        Scanner sc = new Scanner(System.in);        int R1 = sc.nextInt();        int C1 = sc.nextInt();        int[][] arr1 = new int[R1][C1];        for (int i = 0; i < R1; i++) {            for (int j = 0; j < C1; j++) {                arr1[i][j] = sc.nextInt();            }        }        int R2 = sc.nextInt();        int C2 = sc.nextInt();        int[][] arr2 = new int[R2][C2];        for ( int i = 0; i < R2; i++) {            for (int j = 0; j < C2; j++) {                arr2[i][j] = sc.nextInt();            }        }        int[][] multi = new int[R1][C2];        for (int i = 0; i < R1; i++) {            for (int j = 0; j < C2; j++) {                for (int k = 0; k < C1; k++) {                    multi[i][j] += arr1[i][k] * arr2[k][j];                }            }        }        for (int i = 0; i < R1; i++) {            for (int j = 0; j < C2 ; j++) {                System.out.print(multi[i][j] + " ");            }            System.out.println();        }    }}
