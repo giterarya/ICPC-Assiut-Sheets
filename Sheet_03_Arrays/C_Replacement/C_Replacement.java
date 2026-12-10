@@ -1,5 +1,5 @@
 /*
- * Problem: C. Problem
+ * Problem: C. Replacement
  * Sheet: ICPC Assiut University Community
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/219774/problem/C
  * Language: Java 21
