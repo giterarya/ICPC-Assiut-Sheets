@@ -4,4 +4,24 @@
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223338/problem/G
  * Language: Java 21
  */
-import java.util.Scanner; public class Main {    public static void main(String[] args) {        Scanner scanner = new Scanner(System.in);        long l = scanner.nextLong();        long r = scanner.nextLong();        long m = scanner.nextLong();         long ans = 1 % m;        for (long i = l; i <= r; i++) {            ans = (ans * (i % m)) % m;        }         System.out.println(ans);        scanner.close();    }}
+import java.util.Scanner;
+public class MAINN {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long n = sc.nextLong();
+        System.out.println(sum(n));
+    }
+
+    static long sum(long n) {
+        long sum = 0;
+        for (long i = 1; i * i <= n; i++) {
+            if (n % i == 0) {
+                sum += i;
+                if (i != n / i)
+                    sum += n / i;
+            }
+        }
+        return sum;
+    }
+}
+
