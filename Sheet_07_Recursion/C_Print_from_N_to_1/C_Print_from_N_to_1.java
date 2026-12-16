@@ -1,5 +1,5 @@
 /*
- * Problem: C. Print from N to 1
+ * Problem: C. Problem
  * Sheet: ICPC Assiut University Community
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223339/problem/C
  * Language: Java 21
