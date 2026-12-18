@@ -1,5 +1,5 @@
 /*
- * Problem: H. Inverted Pyramid
+ * Problem: H. Problem
  * Sheet: ICPC Assiut University Community
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223339/problem/H
  * Language: Java 21
