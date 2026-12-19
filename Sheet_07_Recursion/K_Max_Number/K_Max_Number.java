@@ -4,4 +4,4 @@
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223339/problem/K
  * Language: Java 21
  */
-import java.util.Scanner;public class MAINN {    public static void main(String[] args) {        Scanner input = new Scanner(System.in);        int n = input.nextInt();        sumup(1,n);    }     static void sumup(int current ,int n) {        if ( current > n  ) {            return;        }        System.out.println(current);        sumup(current+1,n);     }}
+import java.util.Scanner;public class MAINN {    public static void main(String[] args) {        Scanner sc = new Scanner(System.in);        int t = sc.nextInt();        while (t-- > 0) {            int n = sc.nextInt();            binnary(n);            System.out.println();        }    }     static void binnary(int n) {        if ( n == 0){            return;        }        binnary(n/2);        System.out.print(n%2);    }}
