@@ -4,4 +4,35 @@
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223339/problem/H
  * Language: Java 21
  */
-import java.util.Scanner;public class MAINN {    public static void main(String[] args) {        Scanner sc = new Scanner(System.in);        int n = sc.nextInt();        long[] arr = new long[n];        for (int i = 0; i < n; i++) {            arr[i] = sc.nextInt();        }        System.out.print(sumup(0,0,arr));    }     static long sumup(int i, long sum, long[] arr) {        if ( i == arr.length) {            return sum ;        }        return sumup(i + 1, sum + arr[i], arr);    }}
+
+import java.util.Scanner;
+
+public class MAINN {
+
+    static void printChars(int count, char ch) {
+        if (count <= 0)
+            return;
+
+        System.out.print(ch);
+        printChars(count - 1, ch);
+    }
+
+    static void printPyramid(int current, int n) {
+        if (current > n)
+            return;
+        printChars( current - 1, ' ');
+        printChars(2 *(n-current) + 1, '*');
+
+        System.out.println();
+
+        printPyramid(current + 1, n);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        printPyramid(1, n);
+    }
+}
