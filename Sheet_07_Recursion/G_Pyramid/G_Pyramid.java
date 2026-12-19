@@ -1,5 +1,5 @@
 /*
- * Problem: G. Problem
+ * Problem: G. Pyramid
  * Sheet: ICPC Assiut University Community
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223339/problem/G
  * Language: Java 21
