@@ -4,18 +4,4 @@
  * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223339/problem/J
  * Language: Java 21
  */
-import java.util.Scanner;
-public class MAINN {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        System.out.print(fact(n));
-    }
-
-    static  long fact(int n) {
-        if (n == 0){
-            return 1 ;
-        }
-        return n * fact(n - 1);
-    }
-}
+ import java.util.Scanner; public class MAINN {     static void printChars(int count, char ch) {        if (count <= 0)            return;         System.out.print(ch);        printChars(count - 1, ch);    }     static void printPyramid(int current, int n) {        if (current > n)            return;         printChars(n - current, ' ');        printChars(2 * current - 1, '*');        System.out.println();         printPyramid(current + 1, n);    }     public static void main(String[] args) {        Scanner sc = new Scanner(System.in);         int n = sc.nextInt();         printPyramid(1, n);    }}
