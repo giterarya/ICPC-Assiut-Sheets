@@ -1,30 +1,29 @@
-/*
- * Problem: D. Bear and Big Brother
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/C">C. Koko And The Transformation</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
+<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-    public static void main(String[] args) {
+<div><p>koko has two arrays $$$a$$$ and $$$b$$$, he wants to know if he can transform $$$a$$$ to $$$b$$$ in a finite number of steps. In each step he can perform one of two operations:</p><ul> <li> Pick two values from <span class="tex-font-style-bf">a</span> and merge them into one value equal to their sum. </li><li> Pick value from <span class="tex-font-style-bf">a</span> and split it into two values such that their sum are equal to the initial value. </li></ul> <p>koko needs your help, can you find out if he can transform $$$a$$$ to $$$b$$$ in a finite number of steps?</p></div>
 
-        Scanner sc = new Scanner(System.in);
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The first line of input contains two numbers $$$n$$$ and $$$m$$$ $$$(1 \le n, m \le 10^5)$$$ – the number of elements in arrays a and b respectively. </p><p>The next line contains $$$n$$$ integers, the elements in array $$$a$$$ $$$(0 \le a_i \le 10^4)$$$.</p><p>The next line contains $$$m$$$ integers, the elements in array $$$b$$$ $$$(0 \le b_i \le 10^4)$$$.</p>
 
-        int a = sc.nextInt();
-        int b = sc.nextInt();
+<h3>Output</h3>
+<div class="section-title">Output</div><p>Print "Yes" if koko can transform a to b in a finite number of steps, else, print "No".</p>
 
-        int years = 0;
+<p><strong class="example">Example 1:</strong></p>
 
-        while (a <= b) {
+<pre>
+<strong>Input:</strong>
+3 5
+6 15 6
+5 12 0 3 7
 
-            a = a * 3;
-            b = b * 2;
+<strong>Output:</strong>
+Yes
 
-            years++;
-        }
+</pre>
 
-        System.out.println(years);
-    }
-}
+<h3>Note</h3>
+<div class="section-title">Note</div><p>- One solution to the sample case is: split 15 to 12 and 3, split 6 to 1 and 5, merge 1 and 6 to 7. split 7 to 7 and 0.</p><p>- Note that: the order of the numbers in a or b is not important.</p>
