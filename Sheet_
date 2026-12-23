@@ -1,25 +1,46 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/A">A. Palindromes Replace</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: A. Palindromes Replace
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/A
+ * Language: Java 21
+ */
+import java.util.Scanner;
 
-<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
+public class Main {
 
-<div><p>As it is known Saeed loves palindrome too much. A palindrome is a string that reads the same forwards as backwards.</p><p>One day his best friend Mina gave him a string and told him that this string was a palindrome.</p><p>When Saeed arrived home he found that some letters are missing and replaced them with '?' letter and now he wonders if there is a way to replace all the '?' with lowercase letters so that the final string is a palindrome.</p><p>If there are multiple such strings, choose the <span class="tex-font-style-bf">lexicographically smallest one</span>.</p></div>
+    public static void main(String[] args) {
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The input consists of a single line containing the string $$$S$$$ $$$(1 \le |S| \le 100)$$$.</p><p>|S| means the length of the string.</p><p>It is guaranteed that S consists of lowercase letters ('a'–'z') and '?'.</p>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>Output -1 if it is impossible to get a palindrome by replacing all the '?'.</p><p>Otherwise, print the lexicographically smallest palindrome string you can get after replacing all the '?' with lowercase letters.</p>
+        char[] s = sc.next().toCharArray();
 
-<p><strong class="example">Example 1:</strong></p>
+        int left = 0;
+        int right = s.length - 1;
 
-<pre>
-<strong>Input:</strong>
-a?z?
+        while (left <= right) {
 
-<strong>Output:</strong>
-azza
+            if (s[left] == '?' && s[right] == '?') {
+                s[left] = 'a';
+                s[right] = 'a';
+            }
 
-</pre>
+            else if (s[left] == '?') {
+                s[left] = s[right];
+            }
 
+            else if (s[right] == '?') {
+                s[right] = s[left];
+            }
+
+            else if (s[left] != s[right]) {
+                System.out.println("-1");
+                return;
+            }
+
+            left++;
+            right--;
+        }
+
+        System.out.println(new String(s));
+    }
+}
