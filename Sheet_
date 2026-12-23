@@ -1,25 +1,23 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/J">J. Lucky Division</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: J. Lucky Division
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/J
+ * Language: Java 21
+ */
+import java.util.Scanner;
+public class MAIN {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int num = input.nextInt();
 
-<p><strong>Time Limit:</strong> 2 seconds &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
-
-<div><p><span class="tex-font-style-underline">Petya loves lucky numbers. Everybody knows that lucky numbers are positive integers whose decimal representation contains only the lucky digits <span class="tex-font-style-bf">4</span> and <span class="tex-font-style-bf">7</span>. For example, numbers <span class="tex-font-style-bf">47</span>, <span class="tex-font-style-bf">744</span>, <span class="tex-font-style-bf">4</span> are lucky and <span class="tex-font-style-bf">5</span>, <span class="tex-font-style-bf">17</span>, <span class="tex-font-style-bf">467</span> are not.</span></p><p>Petya calls a number <span class="tex-font-style-underline">almost lucky</span> if it could be evenly divided by some lucky number. Help him find out if the given number <span class="tex-span"><i>n</i></span> is almost lucky.</p></div>
-
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The single line contains an integer <span class="tex-span"><i>n</i></span> <span class="tex-span">(1 ≤ <i>n</i> ≤ 1000)</span> — the number that needs to be checked.</p>
-
-<h3>Output</h3>
-<div class="section-title">Output</div><p>In the only line print "<span class="tex-font-style-tt">YES</span>" (without the quotes), if number <span class="tex-span"><i>n</i></span> is almost lucky. Otherwise, print "<span class="tex-font-style-tt">NO</span>" (without the quotes).</p>
-
-<p><strong class="example">Example 1:</strong></p>
-
-<pre>
-<strong>Input:</strong>
-47
-<strong>Output:</strong>
-YES
-</pre>
-
-<h3>Note</h3>
-<div class="section-title">Note</div><p>Note that all lucky numbers are almost lucky as any number is evenly divisible by itself.</p><p>In the first sample <span class="tex-span">47</span> is a lucky number. In the second sample <span class="tex-span">16</span> is divisible by <span class="tex-span">4</span>.</p>
+        int[] lucky = {4,7,44,77,47,74,444,474,447,744,747,777,774,477};
+        boolean found = false;
+        for( int n : lucky){
+            if(num%n==0){
+                found = true;
+                break;
+            }
+        }
+        System.out.print(found?"YES":"NO");
+    }
+}
