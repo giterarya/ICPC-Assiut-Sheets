@@ -1,23 +1,30 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/E">E. George and Accommodation</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: E. George and Accommodation
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/E
+ * Language: Java 21
+ */
+import java.util.Scanner;
 
-<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
+public class Main {
 
-<div><p>George has recently entered the BSUCP (Berland State University for Cool Programmers). George has a friend Alex who has also entered the university. Now they are moving into a dormitory. </p><p>George and Alex want to live in the same room. The dormitory has <span class="tex-span"><i>n</i></span> rooms in total. At the moment the <span class="tex-span"><i>i</i></span>-th room has <span class="tex-span"><i>p</i><sub class="lower-index"><i>i</i></sub></span> people living in it and the room can accommodate <span class="tex-span"><i>q</i><sub class="lower-index"><i>i</i></sub></span> people in total (<span class="tex-span"><i>p</i><sub class="lower-index"><i>i</i></sub> ≤ <i>q</i><sub class="lower-index"><i>i</i></sub></span>). Your task is to count how many rooms has free place for both George and Alex.</p></div>
+    public static void main(String[] args) {
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The first line contains a single integer <span class="tex-span"><i>n</i></span> <span class="tex-span">(1 ≤ <i>n</i> ≤ 100)</span> — the number of rooms.</p><p>The <span class="tex-span"><i>i</i></span>-th of the next <span class="tex-span"><i>n</i></span> lines contains two integers <span class="tex-span"><i>p</i><sub class="lower-index"><i>i</i></sub></span> and <span class="tex-span"><i>q</i><sub class="lower-index"><i>i</i></sub></span> <span class="tex-span">(0 ≤ <i>p</i><sub class="lower-index"><i>i</i></sub> ≤ <i>q</i><sub class="lower-index"><i>i</i></sub> ≤ 100)</span> — the number of people who already live in the <span class="tex-span"><i>i</i></span>-th room and the room's capacity.</p>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>Print a single integer — the number of rooms where George and Alex can move in.</p>
+        int n = sc.nextInt();
+        int count = 0;
 
-<p><strong class="example">Example 1:</strong></p>
+        for (int i = 0; i < n; i++) {
 
-<pre>
-<strong>Input:</strong>
-31 12 23 3
-<strong>Output:</strong>
-0
-</pre>
+            int p = sc.nextInt();
+            int q = sc.nextInt();
 
+            if (q - p >= 2) {
+                count++;
+            }
+        }
+
+        System.out.println(count);
+    }
+}
