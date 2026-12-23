@@ -1,25 +1,33 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/G">G. Magnets</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: G. Magnets
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/G
+ * Language: Java 21
+ */
 
-<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
+import java.util.Scanner;
 
-<div><p>Mad scientist Mike entertains himself by arranging rows of dominoes. He doesn't need dominoes, though: he uses rectangular magnets instead. Each magnet has two poles, positive (a "plus") and negative (a "minus"). If two magnets are put together at a close distance, then the like poles will repel each other and the opposite poles will attract each other.</p><p>Mike starts by laying one magnet horizontally on the table. During each following step Mike adds one more magnet horizontally to the right end of the row. Depending on how Mike puts the magnet on the table, it is either attracted to the previous one (forming a group of multiple magnets linked together) or repelled by it (then Mike lays this magnet at some distance to the right from the previous one). We assume that a sole magnet not linked to others forms a group of its own.</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/e92519e0975bb5b049acf707085aeb3fdda64d9f.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><p>Mike arranged multiple magnets in a row. Determine the number of groups that the magnets formed.</p></div>
+public class Main {
+    public static void main(String[] args) {
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The first line of the input contains an integer <span class="tex-span"><i>n</i></span> (<span class="tex-span">1 ≤ <i>n</i> ≤ 100000</span>) — the number of magnets. Then <span class="tex-span"><i>n</i></span> lines follow. The <span class="tex-span"><i>i</i></span>-th line (<span class="tex-span">1 ≤ <i>i</i> ≤ <i>n</i></span>) contains either characters "<span class="tex-font-style-tt">01</span>", if Mike put the <span class="tex-span"><i>i</i></span>-th magnet in the "plus-minus" position, or characters "<span class="tex-font-style-tt">10</span>", if Mike put the magnet in the "minus-plus" position.</p>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>On the single line of the output print the number of groups of magnets.</p>
+        int n = sc.nextInt();
 
-<p><strong class="example">Example 1:</strong></p>
+        int groups = 1;
+        String prev = sc.next();
 
-<pre>
-<strong>Input:</strong>
-6101010011010
-<strong>Output:</strong>
-3
-</pre>
+        for (int i = 1; i < n; i++) {
 
-<h3>Note</h3>
-<div class="section-title">Note</div><p>The first testcase corresponds to the figure. The testcase has three groups consisting of three, one and two magnets.</p><p>The second testcase has two groups, each consisting of two magnets.</p>
+            String current = sc.next();
+
+            if (!current.equals(prev)) {
+                groups++;
+            }
+
+            prev = current;
+        }
+
+        System.out.println(groups);
+    }
+}
