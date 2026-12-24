@@ -1,6 +1,30 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D">D. Problem</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: D. Problem
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D
+ * Language: Java 21
+ */
+import java.util.Scanner;
 
-<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D">Codeforces</a>.</p>
+public class Main {
 
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+
+        int years = 0;
+
+        while (a <= b) {
+
+            a = a * 3;
+            b = b * 2;
+
+            years++;
+        }
+
+        System.out.println(years);
+    }
+}
