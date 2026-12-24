@@ -1,6 +1,33 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/G">G. Problem</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: G. Problem
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/G
+ * Language: Java 21
+ */
 
-<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/G">Codeforces</a>.</p>
+import java.util.Scanner;
 
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int groups = 1;
+        String prev = sc.next();
+
+        for (int i = 1; i < n; i++) {
+
+            String current = sc.next();
+
+            if (!current.equals(prev)) {
+                groups++;
+            }
+
+            prev = current;
+        }
+
+        System.out.println(groups);
+    }
+}
