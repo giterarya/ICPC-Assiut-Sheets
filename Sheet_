@@ -1,23 +1,6 @@
-/*
- * Problem: J. Lucky Division
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/J
- * Language: Java 21
- */
-import java.util.Scanner;
-public class MAIN {
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        int num = input.nextInt();
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D">D. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-        int[] lucky = {4,7,44,77,47,74,444,474,447,744,747,777,774,477};
-        boolean found = false;
-        for( int n : lucky){
-            if(num%n==0){
-                found = true;
-                break;
-            }
-        }
-        System.out.print(found?"YES":"NO");
-    }
-}
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D">Codeforces</a>.</p>
+
