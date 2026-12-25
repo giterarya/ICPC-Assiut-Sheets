@@ -1,25 +1,52 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/N">N. Cakeminator</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: N. Cakeminator
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/N
+ * Language: Java 21
+ */
+import java.util.Scanner;
 
-<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
+public class Main {
+    public static void main(String[] args) {
 
-<div><p>You are given a rectangular cake, represented as an <span class="tex-span"><i>r</i> × <i>c</i></span> grid. Each cell either has an evil strawberry, or is empty. For example, a <span class="tex-span">3 × 4</span> cake may look as follows:</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/a843eb25609a5da691d63517f0e3990bf1161a51.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><p>The cakeminator is going to eat the cake! Each time he eats, he chooses a row or a column that does not contain any evil strawberries and contains at least one cake cell that has not been eaten before, and eats all the cake cells there. He may decide to eat any number of times.</p><p>Please output the maximum number of cake cells that the cakeminator can eat.</p></div>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The first line contains two integers <span class="tex-span"><i>r</i></span> and <span class="tex-span"><i>c</i></span> (<span class="tex-span">2 ≤ <i>r</i>, <i>c</i> ≤ 10</span>), denoting the number of rows and the number of columns of the cake. The next <span class="tex-span"><i>r</i></span> lines each contains <span class="tex-span"><i>c</i></span> characters — the <span class="tex-span"><i>j</i></span>-th character of the <span class="tex-span"><i>i</i></span>-th line denotes the content of the cell at row <span class="tex-span"><i>i</i></span> and column <span class="tex-span"><i>j</i></span>, and is either one of these: </p><ul> <li> '<span class="tex-font-style-tt">.</span>' character denotes a cake cell with no evil strawberry; </li><li> '<span class="tex-font-style-tt">S</span>' character denotes a cake cell with an evil strawberry. </li></ul>
+        int r = sc.nextInt();
+        int c = sc.nextInt();
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>Output the maximum number of cake cells that the cakeminator can eat.</p>
+        char[][] a = new char[r][c];
 
-<p><strong class="example">Example 1:</strong></p>
+        boolean[] blockedRow = new boolean[r];
+        boolean[] blockedCol = new boolean[c];
 
-<pre>
-<strong>Input:</strong>
-3 4S.........S.
-<strong>Output:</strong>
-8
-</pre>
+        
+        for (int i = 0; i < r; i++) {
+            String s = sc.next();
 
-<h3>Note</h3>
-<div class="section-title">Note</div><p>For the first example, one possible way to eat the maximum number of cake cells is as follows (perform 3 eats).</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/4768ab0699d83a2a41a4632bd6c3546896d42b5c.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><center> <img class="tex-graphics" src="https://espresso.codeforces.com/e95a25f57b47a1806ff699c6a240c9edbfd3451f.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><center> <img class="tex-graphics" src="https://espresso.codeforces.com/206296f1cf421d61a2ee6e8a8776b01c267c57d7.png" style="max-width: 100.0%;max-height: 100.0%;"> </center>
+            for (int j = 0; j < c; j++) {
+                a[i][j] = s.charAt(j);
+
+                if (a[i][j] == 'S') {
+                    blockedRow[i] = true;
+                    blockedCol[j] = true;
+                }
+            }
+        }
+
+        int ans = 0;
+
+        
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+
+                if (a[i][j] == '.' &&
+                   (!blockedRow[i] || !blockedCol[j])) {
+
+                    ans++;
+                }
+            }
+        }
+
+        System.out.println(ans);
+    }
+}
