@@ -1,6 +1,28 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/M">M. Problem</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: M. Problem
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/M
+ * Language: Java 21
+ */
 
-<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/M">Codeforces</a>.</p>
+import java.util.Arrays;
+import java.util.Scanner;
 
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int[] a = new int[3];
+
+        for (int i = 0; i < 3; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        Arrays.sort(a);
+
+        int ans = (a[1] - a[0]) + (a[2] - a[1]);
+
+        System.out.println(ans);
+    }
+}
