@@ -1,26 +1,6 @@
-/*
- * Problem: W. Mahmoud and Longest Uncommon Subsequence
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/W
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/U">U. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
-    public static void main(String[] args) {
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/U">Codeforces</a>.</p>
 
-        Scanner sc = new Scanner(System.in);
-
-        String a = sc.nextLine();
-        String b = sc.nextLine();
-
-        if (a.equals(b)) {
-            System.out.println(-1);
-        }
-        else {
-            System.out.println(Math.max(a.length(), b.length()));
-        }
-
-        sc.close();
-    }
-}
