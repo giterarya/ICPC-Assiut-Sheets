@@ -1,50 +1,6 @@
-/*
- * Problem: R. Arrival of the General
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/R
- * Language: Java 21
- */
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/R">R. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-import java.util.Scanner;
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/R">Codeforces</a>.</p>
 
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        int n = sc.nextInt();
-
-        int[] arr = new int[n];
-
-        int max = 0;
-        int min = 101;
-
-        int maxIndex = 0;
-        int minIndex = 0;
-
-        for (int i = 0; i < n; i++) {
-
-            arr[i] = sc.nextInt();
-
-            if (arr[i] > max) {
-                max = arr[i];
-                maxIndex = i;
-            }
-            if (arr[i] <= min) {
-                min = arr[i];
-                minIndex = i;
-            }
-        }
-
-        int ans = maxIndex + (n - 1 - minIndex);
-
-        
-        if (maxIndex > minIndex) {
-            ans--;
-        }
-
-        System.out.println(ans);
-
-        sc.close();
-    }
-}
