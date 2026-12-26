@@ -1,49 +1,25 @@
-/*
- * Problem: V. Is it rated?
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/V
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/W">W. Mahmoud and Longest Uncommon Subsequence</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
-    public static void main(String[] args) {
+<p><strong>Time Limit:</strong> 2 seconds &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-        Scanner sc = new Scanner(System.in);
+<div><p>While Mahmoud and Ehab were practicing for IOI, they found a problem which name was Longest common subsequence. They solved it, and then Ehab challenged Mahmoud with another problem.</p><p>Given two strings <span class="tex-span"><i>a</i></span> and <span class="tex-span"><i>b</i></span>, find the length of their longest uncommon subsequence, which is the longest string that is a subsequence of one of them and not a subsequence of the other.</p><p>A subsequence of some string is a sequence of characters that appears in the same order in the string, The appearances don't have to be consecutive, for example, strings "<span class="tex-font-style-tt">ac</span>", "<span class="tex-font-style-tt">bc</span>", "<span class="tex-font-style-tt">abc</span>" and "<span class="tex-font-style-tt">a</span>" are subsequences of string "<span class="tex-font-style-tt">abc</span>" while strings "<span class="tex-font-style-tt">abbc</span>" and "<span class="tex-font-style-tt">acb</span>" are not. The empty string is a subsequence of any string. Any string is a subsequence of itself.</p></div>
 
-        int n = sc.nextInt();
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The first line contains string <span class="tex-span"><i>a</i></span>, and the second line&nbsp;— string <span class="tex-span"><i>b</i></span>. Both of these strings are non-empty and consist of lowercase letters of English alphabet. The length of each string is not bigger than <span class="tex-span">10<sup class="upper-index">5</sup></span> characters.</p>
 
-        int prev = Integer.MAX_VALUE;
+<h3>Output</h3>
+<div class="section-title">Output</div><p>If there's no uncommon subsequence, print "<span class="tex-font-style-tt">-1</span>". Otherwise print the length of the longest uncommon subsequence of <span class="tex-span"><i>a</i></span> and <span class="tex-span"><i>b</i></span>.</p>
 
-        boolean changed = false;
-        boolean wrongOrder = false;
+<p><strong class="example">Example 1:</strong></p>
 
-        for (int i = 0; i < n; i++) {
+<pre>
+<strong>Input:</strong>
+abcddefgh
+<strong>Output:</strong>
+5
+</pre>
 
-            int a = sc.nextInt();
-            int b = sc.nextInt();
-
-            if (a != b) {
-                changed = true;
-            }
-
-            if (a > prev) {
-                wrongOrder = true;
-            }
-
-            prev = a;
-        }
-
-        if (changed) {
-            System.out.println("rated");
-        }
-        else if (wrongOrder) {
-            System.out.println("unrated");
-        }
-        else {
-            System.out.println("maybe");
-        }
-
-        sc.close();
-    }
-}
+<h3>Note</h3>
+<div class="section-title">Note</div><p>In the first example: you can choose "<span class="tex-font-style-tt">defgh</span>" from string <span class="tex-span"><i>b</i></span> as it is the longest subsequence of string <span class="tex-span"><i>b</i></span> that doesn't appear as a subsequence of string <span class="tex-span"><i>a</i></span>.</p>
