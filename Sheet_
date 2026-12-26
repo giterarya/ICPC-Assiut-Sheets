@@ -1,25 +1,35 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/Q">Q. Night at the Museum</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: Q. Night at the Museum
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/Q
+ * Language: Java 21
+ */
 
-<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
+import java.util.Scanner;
 
-<div><p>Grigoriy, like the hero of one famous comedy film, found a job as a night security guard at the museum. At first night he received <span class="tex-font-style-it">embosser</span> and was to take stock of the whole exposition.</p><p><span class="tex-font-style-it">Embosser</span> is a special devise that allows to "print" the text of a plastic tape. Text is printed sequentially, character by character. The device consists of a wheel with a lowercase English letters written in a circle, static pointer to the current letter and a button that print the chosen letter. At one move it's allowed to rotate the alphabetic wheel one step clockwise or counterclockwise. Initially, static pointer points to letter '<span class="tex-font-style-tt">a</span>'. Other letters are located as shown on the picture:</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/f9a6625d44375aa879555a962abab58252e0f103.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><p>After Grigoriy add new item to the base he has to print its name on the plastic tape and attach it to the corresponding exhibit. It's not required to return the wheel to its initial position with pointer on the letter '<span class="tex-font-style-tt">a</span>'.</p><p>Our hero is afraid that some exhibits may become alive and start to attack him, so he wants to print the names as fast as possible. Help him, for the given string find the minimum number of rotations of the wheel required to print it.</p></div>
+public class Main {
+    public static void main(String[] args) {
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The only line of input contains the name of some exhibit&nbsp;— the non-empty string consisting of no more than <span class="tex-span">100</span> characters. It's guaranteed that the string consists of only lowercase English letters.</p>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>Print one integer&nbsp;— the minimum number of rotations of the wheel, required to print the name given in the input.</p>
+        String s = sc.next();
 
-<p><strong class="example">Example 1:</strong></p>
+        int current = 0;
+        int ans = 0;
 
-<pre>
-<strong>Input:</strong>
-zeus
-<strong>Output:</strong>
-18
-</pre>
+        for (int i = 0; i < s.length(); i++) {
 
-<h3>Note</h3>
-<div class="section-title">Note</div><p>&nbsp;</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/7a9f692be97294f6f0dedd91b5e5794fcea7c621.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><p>To print the string from the first sample it would be optimal to perform the following sequence of rotations: </p><ol> <li> from '<span class="tex-font-style-tt">a</span>' to '<span class="tex-font-style-tt">z</span>' (<span class="tex-span">1</span> rotation counterclockwise), </li><li> from '<span class="tex-font-style-tt">z</span>' to '<span class="tex-font-style-tt">e</span>' (<span class="tex-span">5</span> clockwise rotations), </li><li> from '<span class="tex-font-style-tt">e</span>' to '<span class="tex-font-style-tt">u</span>' (<span class="tex-span">10</span> rotations counterclockwise), </li><li> from '<span class="tex-font-style-tt">u</span>' to '<span class="tex-font-style-tt">s</span>' (<span class="tex-span">2</span> counterclockwise rotations). </li></ol> In total, <span class="tex-span">1 + 5 + 10 + 2 = 18</span> rotations are required.
+            int next = s.charAt(i) - 'a';
+
+            int diff = Math.abs(current - next);
+
+            ans += Math.min(diff, 26 - diff);
+
+            current = next;
+        }
+
+        System.out.println(ans);
+
+        sc.close();
+    }
+}
