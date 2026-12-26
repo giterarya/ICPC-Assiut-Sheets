@@ -1,35 +1,6 @@
-/*
- * Problem: U. Ilya and Bank Account
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/U
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/M">M. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
-    public static void main(String[] args) {
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/M">Codeforces</a>.</p>
 
-        Scanner sc = new Scanner(System.in);
-
-        String s = sc.next();
-
-        long n = Long.parseLong(s);
-
-        if (n >= 0) {
-            System.out.println(n);
-        } 
-        else {
-
-            long option1 = Long.parseLong(s.substring(0, s.length() - 1));
-
-            String option2 = s.substring(0, s.length() - 2)
-                            + s.charAt(s.length() - 1);
-
-            long option2Value = Long.parseLong(option2);
-
-            System.out.println(Math.max(option1, option2Value));
-        }
-
-        sc.close();
-    }
-}
