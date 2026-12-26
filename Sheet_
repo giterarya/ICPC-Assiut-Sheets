@@ -1,28 +1,25 @@
-/*
- * Problem: M. Problem
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/M
- * Language: Java 21
- */
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/V">V. Is it rated?</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-import java.util.Arrays;
-import java.util.Scanner;
+<p><strong>Time Limit:</strong> 2 seconds &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-public class Main {
-    public static void main(String[] args) {
+<div><p><span class="tex-font-style-underline">Is it rated?</span></p><p>Here it is. The Ultimate Question of Competitive Programming, Codeforces, and Everything. And you are here to answer it.</p><p>Another Codeforces round has been conducted. No two participants have the same number of points. For each participant, from the top to the bottom of the standings, their rating before and after the round is known.</p><p>It's known that if at least one participant's rating has changed, then the round was rated for sure.</p><p>It's also known that if the round was rated and a participant with lower rating took a better place in the standings than a participant with higher rating, then at least one round participant's rating has changed.</p><p>In this problem, you should not make any other assumptions about the rating system.</p><p>Determine if the current round is rated, unrated, or it's impossible to determine whether it is rated of not.</p></div>
 
-        Scanner sc = new Scanner(System.in);
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The first line contains a single integer <span class="tex-span"><i>n</i></span> (<span class="tex-span">2 ≤ <i>n</i> ≤ 1000</span>)&nbsp;— the number of round participants.</p><p>Each of the next <span class="tex-span"><i>n</i></span> lines contains two integers <span class="tex-span"><i>a</i><sub class="lower-index"><i>i</i></sub></span> and <span class="tex-span"><i>b</i><sub class="lower-index"><i>i</i></sub></span> (<span class="tex-span">1 ≤ <i>a</i><sub class="lower-index"><i>i</i></sub>, <i>b</i><sub class="lower-index"><i>i</i></sub> ≤ 4126</span>)&nbsp;— the rating of the <span class="tex-span"><i>i</i></span>-th participant before and after the round, respectively. The participants are listed in order from the top to the bottom of the standings.</p>
 
-        int[] a = new int[3];
+<h3>Output</h3>
+<div class="section-title">Output</div><p>If the round is rated for sure, print "<span class="tex-font-style-tt">rated</span>". If the round is unrated for sure, print "<span class="tex-font-style-tt">unrated</span>". If it's impossible to determine whether the round is rated or not, print "<span class="tex-font-style-tt">maybe</span>".</p>
 
-        for (int i = 0; i < 3; i++) {
-            a[i] = sc.nextInt();
-        }
+<p><strong class="example">Example 1:</strong></p>
 
-        Arrays.sort(a);
+<pre>
+<strong>Input:</strong>
+63060 30602194 21942876 29032624 26243007 29912884 2884
+<strong>Output:</strong>
+rated
+</pre>
 
-        int ans = (a[1] - a[0]) + (a[2] - a[1]);
-
-        System.out.println(ans);
-    }
-}
+<h3>Note</h3>
+<div class="section-title">Note</div><p>In the first example, the ratings of the participants in the third and fifth places have changed, therefore, the round was rated.</p><p>In the second example, no one's rating has changed, but the participant in the second place has lower rating than the participant in the fourth place. Therefore, if the round was rated, someone's rating would've changed for sure.</p><p>In the third example, no one's rating has changed, and the participants took places in non-increasing order of their rating. Therefore, it's impossible to determine whether the round is rated or not.</p>
