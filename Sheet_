@@ -1,40 +1,25 @@
-/*
- * Problem: O. Free Ice Cream
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/O
- * Language: Java 21
- */
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/P">P. Police Recruits</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-import java.util.Scanner;
+<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-public class Main {
-    public static void main(String[] args) {
+<div><p>The police department of your city has just started its journey. Initially, they don’t have any manpower. So, they started hiring new recruits in groups.</p><p>Meanwhile, crimes keeps occurring within the city. One member of the police force can investigate only one crime during his/her lifetime.</p><p>If there is no police officer free (isn't busy with crime) during the occurrence of a crime, it will go untreated.</p><p>Given the chronological order of crime occurrences and recruit hirings, find the number of crimes which will go untreated.</p></div>
 
-        Scanner sc = new Scanner(System.in);
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The first line of input will contain an integer <span class="tex-span"><i>n</i>&nbsp;(1 ≤ <i>n</i> ≤ 10<sup class="upper-index">5</sup>)</span>, the number of events. The next line will contain <span class="tex-span"><i>n</i></span> space-separated integers.</p><p>If the integer is -1 then it means a crime has occurred. Otherwise, the integer will be positive, the number of officers recruited together at that time. No more than 10 officers will be recruited at a time.</p>
 
-        int n = sc.nextInt();
-        long x = sc.nextLong();
+<h3>Output</h3>
+<div class="section-title">Output</div><p>Print a single integer, the number of crimes which will go untreated.</p>
 
-        int distressed = 0;
+<p><strong class="example">Example 1:</strong></p>
 
-        for (int i = 0; i < n; i++) {
+<pre>
+<strong>Input:</strong>
+3-1 -1 1
+<strong>Output:</strong>
+2
+</pre>
 
-            char ch = sc.next().charAt(0);
-            long d = sc.nextLong();
-
-            if (ch == '+') {
-                x += d;
-            }
-            else {
-                if (x >= d) {
-                    x -= d;
-                }
-                else {
-                    distressed++;
-                }
-            }
-        }
-
-        System.out.println(x + " " + distressed);
-    }
-}
+<h3>Note</h3>
+<div class="section-title">Note</div><p>Lets consider the second example:</p><ol> <li> Firstly one person is hired. </li><li> Then crime appears, the last hired person will investigate this crime. </li><li> One more person is hired. </li><li> One more crime appears, the last hired person will investigate this crime. </li><li> Crime appears. There is no free policeman at the time, so this crime will go untreated. </li><li> One more person is hired. </li><li> One more person is hired. </li><li> One more person is hired. </li></ol><p>The answer is one, as one crime (on step 5) will go untreated.</p>
