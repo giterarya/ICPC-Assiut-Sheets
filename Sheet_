@@ -1,34 +1,25 @@
-/*
- * Problem: T. Problem
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/T
- * Language: Java 21
- */
-import java.util.Arrays;
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/U">U. Ilya and Bank Account</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
-    public static void main(String[] args) {
+<p><strong>Time Limit:</strong> 2 seconds &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-        Scanner sc = new Scanner(System.in);
+<div><p>Ilya is a very clever lion, he lives in an unusual city ZooVille. In this city all the animals have their rights and obligations. Moreover, they even have their own bank accounts. The state of a bank account is an integer. The state of a bank account can be a negative number. This means that the owner of the account owes the bank money.</p><p>Ilya the Lion has recently had a birthday, so he got a lot of gifts. One of them (the gift of the main ZooVille bank) is the opportunity to delete the last digit or the digit before last from the state of his bank account no more than once. For example, if the state of Ilya's bank account is -123, then Ilya can delete the last digit and get his account balance equal to -12, also he can remove its digit before last and get the account balance equal to -13. Of course, Ilya is permitted not to use the opportunity to delete a digit from the balance.</p><p>Ilya is not very good at math, and that's why he asks you to help him maximize his bank account. Find the maximum state of the bank account that can be obtained using the bank's gift.</p></div>
 
-        String s = sc.nextLine();
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The single line contains integer <span class="tex-span"><i>n</i></span> <span class="tex-span">(10 ≤ |<i>n</i>| ≤ 10<sup class="upper-index">9</sup>)</span> — the state of Ilya's bank account.</p>
 
-        s = s.replace("+", "");
+<h3>Output</h3>
+<div class="section-title">Output</div><p>In a single line print an integer — the maximum state of the bank account that Ilya can get. </p>
 
-        char[] arr = s.toCharArray();
+<p><strong class="example">Example 1:</strong></p>
 
-        Arrays.sort(arr);
+<pre>
+<strong>Input:</strong>
+2230
+<strong>Output:</strong>
+2230
+</pre>
 
-        for (int i = 0; i < arr.length; i++) {
-
-            System.out.print(arr[i]);
-
-            if (i < arr.length - 1) {
-                System.out.print("+");
-            }
-        }
-
-        sc.close();
-    }
-}
+<h3>Note</h3>
+<div class="section-title">Note</div><p>In the first test sample Ilya doesn't profit from using the present.</p><p>In the second test sample you can delete digit 1 and get the state of the account equal to 0.</p>
