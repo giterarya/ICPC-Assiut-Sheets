@@ -1,51 +1,6 @@
-/*
- * Problem: S. Good Number
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/S
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/R">R. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
-    public static void main(String[] args) {
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/R">Codeforces</a>.</p>
 
-        Scanner sc = new Scanner(System.in);
-
-        int n = sc.nextInt();
-        int k = sc.nextInt();
-
-        int count = 0;
-
-        for (int i = 0; i < n; i++) {
-
-            String s = sc.next();
-
-            boolean[] digits = new boolean[10];
-
-            for (int j = 0; j < s.length(); j++) {
-
-                int digit = s.charAt(j) - '0';
-
-                digits[digit] = true;
-            }
-
-            boolean good = true;
-
-            for (int j = 0; j <= k; j++) {
-
-                if (!digits[j]) {
-                    good = false;
-                    break;
-                }
-            }
-
-            if (good) {
-                count++;
-            }
-        }
-
-        System.out.println(count);
-
-        sc.close();
-    }
-}
