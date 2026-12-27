@@ -1,23 +1,51 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/S">S. Good Number</a></h2>
-<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: S. Good Number
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/S
+ * Language: Java 21
+ */
+import java.util.Scanner;
 
-<p><strong>Time Limit:</strong> 1 s. &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 MB</p>
+public class Main {
+    public static void main(String[] args) {
 
-<div><p>A number is called $$$k$$$-good if it contains the digits from $$$0$$$ to $$$k$$$ at least once.</p><p>Given an array $$$a_1,a_2,\ldots,a_n$$$. Count the number of $$$k$$$-good numbers in the array.</p></div>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The first line contains integers $$$n$$$ and $$$k$$$ ($$$1 \le n \le 100$$$, $$$0 \le k \le 9$$$). The $$$i$$$-th of the following $$$n$$$ lines contains integer $$$a_i$$$ without leading zeroes ($$$1 \le a_i \le 10^9$$$).</p>
+        int n = sc.nextInt();
+        int k = sc.nextInt();
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>Print a single integer — the number of $$$k$$$-good numbers in $$$a$$$.</p>
+        int count = 0;
 
-<p><strong class="example">Example 1:</strong></p>
+        for (int i = 0; i < n; i++) {
 
-<pre>
-<strong>Input:</strong>
-10 61234560123456012345601234560123456012345601234560123456012345601234560
-<strong>Output:</strong>
-10
-</pre>
+            String s = sc.next();
 
+            boolean[] digits = new boolean[10];
+
+            for (int j = 0; j < s.length(); j++) {
+
+                int digit = s.charAt(j) - '0';
+
+                digits[digit] = true;
+            }
+
+            boolean good = true;
+
+            for (int j = 0; j <= k; j++) {
+
+                if (!digits[j]) {
+                    good = false;
+                    break;
+                }
+            }
+
+            if (good) {
+                count++;
+            }
+        }
+
+        System.out.println(count);
+
+        sc.close();
+    }
+}
