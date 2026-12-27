@@ -1,58 +1,6 @@
-/*
- * Problem: Z. Decoding
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/Z
- * Language: Java 21
- */
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/X">X. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-import java.util.*;
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/X">Codeforces</a>.</p>
 
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        int n = sc.nextInt();
-        String s = sc.next();
-
-        char[] ans = new char[n];
-
-        int mid = (n - 1) / 2;
-
-        int left = mid;
-        int right = mid + 1;
-
-        ans[mid] = s.charAt(0);
-
-        for (int i = 1; i < n; i++) {
-
-            if (i % 2 == 1) {
-
-                if (n % 2 == 0) {
-                    ans[right] = s.charAt(i);
-                    right++;
-                } 
-                else {
-                    left--;
-                    ans[left] = s.charAt(i);
-                }
-
-            } 
-            else {
-
-                if (n % 2 == 0) {
-                    left--;
-                    ans[left] = s.charAt(i);
-                } 
-                else {
-                    ans[right] = s.charAt(i);
-                    right++;
-                }
-            }
-        }
-
-        System.out.println(new String(ans));
-
-        sc.close();
-    }
-}
