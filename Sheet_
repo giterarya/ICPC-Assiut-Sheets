@@ -1,35 +1,23 @@
-/*
- * Problem: U. Problem
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/U
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/Y">Y. Team Olympiad</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
-    public static void main(String[] args) {
+<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-        Scanner sc = new Scanner(System.in);
+<div><p>The School №0 of the capital of Berland has <span class="tex-span"><i>n</i></span> children studying in it. All the children in this school are gifted: some of them are good at programming, some are good at maths, others are good at PE (Physical Education). Hence, for each child we know value <span class="tex-span"><i>t</i><sub class="lower-index"><i>i</i></sub></span>:</p><ul> <li> <span class="tex-span"><i>t</i><sub class="lower-index"><i>i</i></sub> = 1</span>, if the <span class="tex-span"><i>i</i></span>-th child is good at programming, </li><li> <span class="tex-span"><i>t</i><sub class="lower-index"><i>i</i></sub> = 2</span>, if the <span class="tex-span"><i>i</i></span>-th child is good at maths, </li><li> <span class="tex-span"><i>t</i><sub class="lower-index"><i>i</i></sub> = 3</span>, if the <span class="tex-span"><i>i</i></span>-th child is good at PE </li></ul><p>Each child happens to be good at exactly one of these three subjects.</p><p>The Team Scientific Decathlon Olympias requires teams of three students. The school teachers decided that the teams will be composed of three children that are good at different subjects. That is, each team must have one mathematician, one programmer and one sportsman. Of course, each child can be a member of no more than one team.</p><p>What is the maximum number of teams that the school will be able to present at the Olympiad? How should the teams be formed for that?</p></div>
 
-        String s = sc.next();
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The first line contains integer <span class="tex-span"><i>n</i></span> (<span class="tex-span">1 ≤ <i>n</i> ≤ 5000</span>) — the number of children in the school. The second line contains <span class="tex-span"><i>n</i></span> integers <span class="tex-span"><i>t</i><sub class="lower-index">1</sub>, <i>t</i><sub class="lower-index">2</sub>, ..., <i>t</i><sub class="lower-index"><i>n</i></sub></span> (<span class="tex-span">1 ≤ <i>t</i><sub class="lower-index"><i>i</i></sub> ≤ 3</span>), where <span class="tex-span"><i>t</i><sub class="lower-index"><i>i</i></sub></span> describes the skill of the <span class="tex-span"><i>i</i></span>-th child.</p>
 
-        long n = Long.parseLong(s);
+<h3>Output</h3>
+<div class="section-title">Output</div><p>In the first line output integer <span class="tex-span"><i>w</i></span> — the largest possible number of teams. </p><p>Then print <span class="tex-span"><i>w</i></span> lines, containing three numbers in each line. Each triple represents the indexes of the children forming the team. You can print both the teams, and the numbers in the triplets in any order. The children are numbered from <span class="tex-span">1</span> to <span class="tex-span"><i>n</i></span> in the order of their appearance in the input. Each child must participate in no more than one team. If there are several solutions, print any of them.</p><p>If no teams can be compiled, print the only line with value <span class="tex-span"><i>w</i></span> equal to 0.</p>
 
-        if (n >= 0) {
-            System.out.println(n);
-        } 
-        else {
+<p><strong class="example">Example 1:</strong></p>
 
-            long option1 = Long.parseLong(s.substring(0, s.length() - 1));
+<pre>
+<strong>Input:</strong>
+71 3 1 3 2 1 2
+<strong>Output:</strong>
+23 5 26 7 4
+</pre>
 
-            String option2 = s.substring(0, s.length() - 2)
-                            + s.charAt(s.length() - 1);
-
-            long option2Value = Long.parseLong(option2);
-
-            System.out.println(Math.max(option1, option2Value));
-        }
-
-        sc.close();
-    }
-}
