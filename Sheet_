@@ -1,48 +1,6 @@
-/*
- * Problem: X. Problem
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/X
- * Language: Java 21
- */
-import java.util.Scanner;
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/X">X. Problem</a></h2>
+<h3>Sheet #8 (General easy) — ICPC Assiut University Community</h3>
+<hr>
 
-public class Main {
+<p>Problem statement available on <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/X">Codeforces</a>.</p>
 
-    static boolean isPrime(int num) {
-
-        if (num < 2) {
-            return false;
-        }
-
-        for (int i = 2; i <= Math.sqrt(num); i++) {
-
-            if (num % i == 0) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        int n = sc.nextInt();
-        int m = sc.nextInt();
-
-        int next = n + 1;
-
-        while (!isPrime(next)) {
-            next++;
-        }
-
-        if (next == m) {
-            System.out.println("YES");
-        } else {
-            System.out.println("NO");
-        }
-
-        sc.close();
-    }
-}
