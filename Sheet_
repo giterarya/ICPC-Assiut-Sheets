@@ -1,23 +1,49 @@
-<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223207/problem/I">I. Lineland Mail</a></h2>
-<h3>Sheet #9 (General medium) — ICPC Assiut University Community</h3>
-<hr>
+/*
+ * Problem: I. Lineland Mail
+ * Sheet: ICPC Assiut University Community
+ * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223207/problem/I
+ * Language: Java 21
+ */
 
-<p><strong>Time Limit:</strong> 3 seconds &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
+import java.util.*;
 
-<div><p>All cities of Lineland are located on the <span class="tex-span"><i>Ox</i></span> coordinate axis. Thus, each city is associated with its position <span class="tex-span"><i>x</i><sub class="lower-index"><i>i</i></sub></span> — a coordinate on the <span class="tex-span"><i>Ox</i></span> axis. No two cities are located at a single point.</p><p>Lineland residents love to send letters to each other. A person may send a letter only if the recipient lives in another city (because if they live in the same city, then it is easier to drop in).</p><p>Strange but true, the cost of sending the letter is exactly equal to the distance between the sender's city and the recipient's city.</p><p>For each city calculate two values ​​<span class="tex-span"><i>min</i><sub class="lower-index"><i>i</i></sub></span> and <span class="tex-span"><i>max</i><sub class="lower-index"><i>i</i></sub></span>, where <span class="tex-span"><i>min</i><sub class="lower-index"><i>i</i></sub></span> is the minimum cost of sending a letter from the <span class="tex-span"><i>i</i></span>-th city to some other city, and <span class="tex-span"><i>max</i><sub class="lower-index"><i>i</i></sub></span> is the the maximum cost of sending a letter from the <span class="tex-span"><i>i</i></span>-th city to some other city</p></div>
+public class Main {
+    public static void main(String[] args) {
 
-<h3>Input</h3>
-<div class="section-title">Input</div><p>The first line of the input contains integer <span class="tex-span"><i>n</i></span> (<span class="tex-span">2 ≤ <i>n</i> ≤ 10<sup class="upper-index">5</sup></span>) — the number of cities in Lineland. The second line contains the sequence of <span class="tex-span"><i>n</i></span> distinct integers <span class="tex-span"><i>x</i><sub class="lower-index">1</sub>, <i>x</i><sub class="lower-index">2</sub>, ..., <i>x</i><sub class="lower-index"><i>n</i></sub></span> (<span class="tex-span"> - 10<sup class="upper-index">9</sup> ≤ <i>x</i><sub class="lower-index"><i>i</i></sub> ≤ 10<sup class="upper-index">9</sup></span>), where <span class="tex-span"><i>x</i><sub class="lower-index"><i>i</i></sub></span> is the <span class="tex-span"><i>x</i></span>-coordinate of the <span class="tex-span"><i>i</i></span>-th city. All the <span class="tex-span"><i>x</i><sub class="lower-index"><i>i</i></sub></span>'s are distinct and follow in <span class="tex-font-style-bf">ascending</span> order.</p>
+        Scanner sc = new Scanner(System.in);
 
-<h3>Output</h3>
-<div class="section-title">Output</div><p>Print <span class="tex-span"><i>n</i></span> lines, the <span class="tex-span"><i>i</i></span>-th line must contain two integers <span class="tex-span"><i>min</i><sub class="lower-index"><i>i</i></sub>, <i>max</i><sub class="lower-index"><i>i</i></sub></span>, separated by a space, where <span class="tex-span"><i>min</i><sub class="lower-index"><i>i</i></sub></span> is the minimum cost of sending a letter from the <span class="tex-span"><i>i</i></span>-th city, and <span class="tex-span"><i>max</i><sub class="lower-index"><i>i</i></sub></span> is the maximum cost of sending a letter from the <span class="tex-span"><i>i</i></span>-th city.</p>
+        int n = sc.nextInt();
 
-<p><strong class="example">Example 1:</strong></p>
+        long[] arr = new long[n];
 
-<pre>
-<strong>Input:</strong>
-4-5 -2 2 7
-<strong>Output:</strong>
-3 123 94 75 12
-</pre>
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextLong();
+        }
 
+        for (int i = 0; i < n; i++) {
+
+            long min;
+            long max;
+
+            if (i == 0) {
+                min = arr[1] - arr[0];
+            }
+            else if (i == n - 1) {
+                min = arr[n - 1] - arr[n - 2];
+            }
+            else {
+                min = Math.min(
+                    arr[i] - arr[i - 1],
+                    arr[i + 1] - arr[i]
+                );
+            }
+
+            max = Math.max(
+                arr[i] - arr[0],
+                arr[n - 1] - arr[i]
+            );
+
+            System.out.println(min + " " + max);
+        }
+    }
+}
