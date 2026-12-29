@@ -1,43 +1,25 @@
-/*
- * Problem: E. Keyboard
- * Sheet: ICPC Assiut University Community
- * Link: https://codeforces.com/group/MWSDmqGsZm/contest/223207/problem/E
- * Language: Java 21
- */
+<h2><a href="https://codeforces.com/group/MWSDmqGsZm/contest/223207/problem/D">D. Juicer</a></h2>
+<h3>Sheet #9 (General medium) — ICPC Assiut University Community</h3>
+<hr>
 
-import java.util.*;
+<p><strong>Time Limit:</strong> 1 second &nbsp;|&nbsp; <strong>Memory Limit:</strong> 256 megabytes</p>
 
-public class Main {
-    public static void main(String[] args) {
+<div><p>Kolya is going to make fresh orange juice. He has <span class="tex-span"><i>n</i></span> oranges of sizes <span class="tex-span"><i>a</i><sub class="lower-index">1</sub>, <i>a</i><sub class="lower-index">2</sub>, ..., <i>a</i><sub class="lower-index"><i>n</i></sub></span>. Kolya will put them in the juicer in the fixed order, starting with orange of size <span class="tex-span"><i>a</i><sub class="lower-index">1</sub></span>, then orange of size <span class="tex-span"><i>a</i><sub class="lower-index">2</sub></span> and so on. To be put in the juicer the orange must have size not exceeding <span class="tex-span"><i>b</i></span>, so if Kolya sees an orange that is strictly greater he throws it away and continues with the next one.</p><p>The juicer has a special section to collect waste. It overflows if Kolya squeezes oranges of the total size strictly greater than <span class="tex-span"><i>d</i></span>. When it happens Kolya empties the waste section (even if there are no more oranges) and continues to squeeze the juice. How many times will he have to empty the waste section?</p></div>
 
-        Scanner sc = new Scanner(System.in);
+<h3>Input</h3>
+<div class="section-title">Input</div><p>The first line of the input contains three integers <span class="tex-span"><i>n</i></span>, <span class="tex-span"><i>b</i></span> and <span class="tex-span"><i>d</i></span> (<span class="tex-span">1 ≤ <i>n</i> ≤ 100 000</span>, <span class="tex-span">1 ≤ <i>b</i> ≤ <i>d</i> ≤ 1 000 000</span>)&nbsp;— the number of oranges, the maximum size of the orange that fits in the juicer and the value <span class="tex-span"><i>d</i></span>, which determines the condition when the waste section should be emptied.</p><p>The second line contains <span class="tex-span"><i>n</i></span> integers <span class="tex-span"><i>a</i><sub class="lower-index">1</sub>, <i>a</i><sub class="lower-index">2</sub>, ..., <i>a</i><sub class="lower-index"><i>n</i></sub></span> (<span class="tex-span">1 ≤ <i>a</i><sub class="lower-index"><i>i</i></sub> ≤ 1 000 000</span>)&nbsp;— sizes of the oranges listed in the order Kolya is going to try to put them in the juicer.</p>
 
-        String direction = sc.next();
-        String message = sc.next();
+<h3>Output</h3>
+<div class="section-title">Output</div><p>Print one integer&nbsp;— the number of times Kolya will have to empty the waste section.</p>
 
-        String row1 = "qwertyuiop";
-        String row2 = "asdfghjkl;";
-        String row3 = "zxcvbnm,./";
+<p><strong class="example">Example 1:</strong></p>
 
-        String keyboard = row1 + row2 + row3;
+<pre>
+<strong>Input:</strong>
+2 7 105 6
+<strong>Output:</strong>
+1
+</pre>
 
-        StringBuilder ans = new StringBuilder();
-
-        for (int i = 0; i < message.length(); i++) {
-
-            char ch = message.charAt(i);
-
-            int index = keyboard.indexOf(ch);
-
-            if (direction.equals("R")) {
-                ans.append(keyboard.charAt(index - 1));
-            } else {
-                ans.append(keyboard.charAt(index + 1));
-            }
-        }
-
-        System.out.println(ans);
-
-        sc.close();
-    }
-}
+<h3>Note</h3>
+<div class="section-title">Note</div><p>In the first sample, Kolya will squeeze the juice from two oranges and empty the waste section afterwards.</p><p>In the second sample, the orange won't fit in the juicer so Kolya will have no juice at all.</p>
